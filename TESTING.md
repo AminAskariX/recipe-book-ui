@@ -24,3 +24,8 @@ Open `index.html` in a current browser. No installation or external service is r
 - Inspect the browser console for unexpected errors.
 
 Record the browser, viewport, case, actual result and reproduction steps when reporting a failure. These are expected results derived from the current source, not a record of executed browser tests. Update the counts if the sample data changes.
+
+
+## Automated search checks
+
+Run `node --test tests/search.test.cjs` with Node.js 20 or newer. The test uses a minimal DOM stub to exercise search, Arabic/Persian keyboard variants, spacing and combined filters without installing dependencies. Real browser and screen-reader checks above remain manual.
