@@ -16,13 +16,20 @@ for (const value of [...new Set(recipes.map(item => item.category))]) {
   option.value = option.textContent = value;
   category.append(option);
 }
+// Treat common Persian/Arabic keyboard variants and spacing as equivalent.
+function normalizeSearch(value) {
+  return value.normalize('NFKC').toLocaleLowerCase('fa')
+    .replace(/[يى]/g, 'ی').replace(/ك/g, 'ک')
+    .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+    .replace(/[\s\u200C\u200D]+/g, '');
+}
 function render() {
-  const term = search.value.trim().toLocaleLowerCase('fa');
+  const term = normalizeSearch(search.value);
   const limit = Number(time.value);
   const matches = recipes.filter(item =>
     (category.value === 'all' || item.category === category.value) &&
     (!limit || item.minutes <= limit) &&
-    (!term || [item.name, ...item.ingredients].some(value => value.toLocaleLowerCase('fa').includes(term)))
+    (!term || [item.name, ...item.ingredients].some(value => normalizeSearch(value).includes(term)))
   );
   count.textContent = matches.length + ' دستور پیدا شد';
   container.replaceChildren();
